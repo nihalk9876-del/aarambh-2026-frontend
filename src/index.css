@@ -1,0 +1,260 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap');
+@import './Styles/slogans.css';
+
+:root {
+  --font-main: 'Outfit', system-ui, -apple-system, sans-serif;
+
+  --color-bg-dark: #050505;
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #a0a0b0;
+
+  --color-orange-gold: #ffb347;
+  --color-orange-dark: #ffcc33;
+
+  --gradient-gold: linear-gradient(135deg, #FFD700 0%, #FF8C00 100%);
+
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --glass-border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--color-bg-dark);
+  color: var(--color-text-primary);
+  overflow-x: hidden;
+}
+
+/* Nav */
+.nav-link {
+  color: var(--color-text-primary);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+  letter-spacing: 0.5px;
+  transition: color 0.3s ease;
+  text-transform: uppercase;
+}
+
+.nav-link:hover {
+  color: #ffb347;
+}
+
+/* Buttons */
+.btn {
+  padding: 12px 30px;
+  border-radius: 50px;
+  border: none;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: transform 0.2s ease;
+  color: white;
+}
+
+.btn-gold {
+  background: var(--gradient-gold);
+  color: black;
+}
+
+/* Countdown Rotating Balls */
+.timer-wrapper {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.timer-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: 135%;
+  /* Increased zoom to equalize cricket ball size */
+  background-position: center;
+  border-radius: 50%;
+  animation: spin 10s linear infinite;
+  mix-blend-mode: screen;
+  /* Hides black background of assets */
+  opacity: 0.3;
+}
+
+.timer-text {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.countdown-val {
+  font-size: 3.2rem;
+  font-weight: 800;
+  color: #ffcc00;
+  line-height: 1;
+}
+
+.countdown-lbl {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #ddd;
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.separator {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #ffb347;
+  padding: 0 15px;
+}
+
+/* Utils */
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(10px);
+  border: var(--glass-border);
+}
+
+/* Cricket Animation Overlay */
+.cricket-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 200;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding-bottom: 50px;
+  /* Ground level */
+  pointer-events: none;
+}
+
+/* Elements */
+/* Elements */
+.batsman {
+  position: absolute;
+  left: 10%;
+  bottom: 50px;
+  height: 250px;
+  transform-origin: bottom center;
+  transition: transform 0.2s;
+  pointer-events: auto;
+  mix-blend-mode: screen;
+}
+
+.bowler {
+  position: absolute;
+  right: 10%;
+  bottom: 50px;
+  height: 250px;
+  pointer-events: auto;
+  mix-blend-mode: screen;
+}
+
+.ball {
+  position: absolute;
+  right: 12%;
+  /* Start near bowler hand */
+  bottom: 150px;
+  width: 25px;
+  height: 25px;
+  opacity: 0;
+  /* Hidden initially */
+  background: radial-gradient(circle at 30% 30%, #ff4d4d, #990000);
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+  z-index: 201;
+}
+
+/* Animations */
+/* Animations */
+@keyframes bowlDelivery {
+  0% {
+    right: 15%;
+    /* Moved slightly left to match hand release */
+    bottom: 180px;
+    /* Adjusted height for release */
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  45% {
+    right: 50%;
+    /* Pitch bounce point */
+    bottom: 10px;
+    /* Low bounce */
+    transform: scale(0.8);
+  }
+
+  65% {
+    right: 82%;
+    /* Contact point with bat */
+    bottom: 80px;
+    /* Bat height */
+    transform: scale(0.7);
+  }
+
+  100% {
+    right: 50%;
+    /* Finish point */
+    bottom: 95vh;
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+
+@keyframes batSwing {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  50% {
+    transform: rotate(-45deg);
+    /* Increased backlift */
+  }
+
+  100% {
+    transform: rotate(60deg);
+    /* Follow through */
+  }
+}
+
+.anim-ball {
+  animation: bowlDelivery 2.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.anim-bat {
+  animation: batSwing 0.5s ease-out forwards 1.35s;
+  /* Synced with ball 65% mark (approx 1.4s of 2.2s) */
+}

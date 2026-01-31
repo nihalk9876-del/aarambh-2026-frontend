@@ -1,0 +1,427 @@
+/* Navbar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 100;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    transition: all 0.3s ease;
+}
+
+.nav-logo-container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.nav-logo {
+    height: 50px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
+
+/* Hero Section */
+.hero-section {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding-top: 60px;
+    position: relative;
+}
+
+.hero-content {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 60px;
+    max-width: 1200px;
+    width: 90%;
+    transition: all 0.8s ease-out;
+}
+
+.hero-logo-wrapper {
+    flex: 0 0 auto;
+}
+
+.hero-logo-img {
+    height: 380px;
+    filter: drop-shadow(0 0 50px rgba(255, 140, 0, 0.2));
+}
+
+.hero-text-container {
+    flex: 1;
+    text-align: left;
+}
+
+.hero-title {
+    font-size: 5rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    line-height: 1;
+    margin-bottom: 10px;
+    color: #fff5e6;
+    text-transform: uppercase;
+}
+
+.hero-subtitle {
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: #ffb347;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+}
+
+.countdown-wrapper {
+    margin-top: 60px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    transition: opacity 1s ease-out 0.5s;
+}
+
+/* Section General */
+.section-common {
+    min-height: 100vh;
+    padding: 100px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+}
+
+.section-title {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 40px;
+    text-transform: uppercase;
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Live Score Classes */
+.live-score-mini-container {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+    background: #1a1a1a;
+    border-left: 4px solid #ff8c00;
+    border-radius: 8px;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    cursor: pointer;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+    min-width: 300px;
+}
+
+.live-score-full-container {
+    position: fixed;
+    bottom: 10px;
+    right: 10px;
+    left: 10px;
+    margin: 0 auto;
+    max-width: 450px;
+    z-index: 9999;
+    background: rgba(20, 20, 20, 0.95);
+    backdrop-filter: blur(10px);
+    border-top: 4px solid #ff8c00;
+    border-radius: 16px 16px 0 0;
+    padding: 20px;
+    box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.6);
+    color: white;
+    animation: slideUp 0.3s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+}
+
+/* Cricket Animation */
+.cricket-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 50;
+    overflow: hidden;
+}
+
+.batsman {
+    height: 450px;
+    position: absolute;
+    bottom: 50px;
+    left: 15%;
+    filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.5));
+    transition: all 0.5s ease;
+}
+
+.bowler {
+    height: 450px;
+    position: absolute;
+    bottom: 50px;
+    right: 15%;
+    filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.5));
+}
+
+.ball {
+    width: 20px;
+    height: 20px;
+    background: radial-gradient(circle at 30% 30%, #ff6666, #cc0000);
+    border-radius: 50%;
+    position: absolute;
+    bottom: 250px;
+    right: 20%;
+    opacity: 0;
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.6);
+}
+
+.anim-bat {
+    animation: batSwing 0.8s ease-in-out forwards;
+}
+
+.anim-ball {
+    opacity: 1;
+    animation: ballPath 2.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite;
+}
+
+@keyframes batSwing {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    30% {
+        transform: rotate(-35deg);
+    }
+
+    100% {
+        transform: rotate(5deg);
+    }
+}
+
+@keyframes ballPath {
+    0% {
+        transform: translate(0, 0) scale(1);
+        opacity: 1;
+    }
+
+    40% {
+        transform: translate(-30vw, -120px) scale(0.8);
+    }
+
+    70% {
+        transform: translate(-65vw, 40px) scale(1.2);
+    }
+
+    100% {
+        transform: translate(-80vw, 20px) scale(1.5);
+        opacity: 0;
+    }
+}
+
+/* Vertical Bar Hamburguer */
+.mobile-menu-icon {
+    display: none;
+    flex-direction: row;
+    gap: 4px;
+    cursor: pointer;
+    z-index: 1001;
+    padding: 10px;
+}
+
+.mobile-menu-icon .bar {
+    width: 3px;
+    height: 22px;
+    background: #ffb347;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+.menu-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(5px);
+    z-index: 99;
+}
+
+/* MEDIA QUERIES */
+@media (max-width: 768px) {
+
+    /* Navbar Mobile (Top) */
+    .navbar {
+        top: 0;
+        bottom: auto;
+        padding: 15px 25px;
+        background: rgba(10, 10, 10, 0.95);
+        border-bottom: 0.5px solid rgba(255, 255, 255, 0.1);
+        justify-content: space-between;
+    }
+
+    .nav-logo-container {
+        display: flex;
+    }
+
+    .nav-logo {
+        height: 35px;
+    }
+
+    .mobile-menu-icon {
+        display: flex;
+    }
+
+    .nav-links {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 75%;
+        height: 100vh;
+        background: #0f172a;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 30px;
+        transition: right 0.4s cubic-bezier(0.77, 0, 0.175, 1);
+        z-index: 1000;
+        box-shadow: -10px 0 50px rgba(0, 0, 0, 0.9);
+    }
+
+    .nav-links.active {
+        right: 0;
+    }
+
+    .nav-link {
+        font-size: 1.4rem;
+        font-weight: 700;
+        letter-spacing: 2px;
+        color: white;
+    }
+
+    /* Hero Section Mobile */
+    .hero-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+        margin-top: 40px;
+    }
+
+    .hero-text-container {
+        text-align: center;
+    }
+
+    .hero-logo-img {
+        height: 180px;
+    }
+
+    .hero-title {
+        font-size: 2.5rem;
+    }
+
+    .hero-subtitle {
+        font-size: 0.9rem;
+    }
+
+    .countdown-wrapper {
+        margin-top: 40px;
+        margin-bottom: 100px;
+        gap: 10px;
+    }
+
+    .timer-wrapper {
+        width: 48px;
+        height: 48px;
+    }
+
+    .countdown-val {
+        font-size: 1.1rem;
+    }
+
+    .countdown-lbl {
+        font-size: 0.45rem;
+    }
+
+    /* Animation Mobile Refinement */
+    .batsman,
+    .bowler {
+        height: 130px !important;
+        bottom: 70px !important;
+    }
+
+    .batsman {
+        left: 2% !important;
+    }
+
+    .bowler {
+        right: 2% !important;
+    }
+
+    .ball {
+        width: 10px !important;
+        height: 10px !important;
+        bottom: 140px !important;
+        /* Adjusted for smaller characters */
+        right: 15% !important;
+    }
+
+    /* Mobile specific ball path to prevent overflow */
+    .anim-ball {
+        animation: ballPathMobile 2.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite !important;
+    }
+
+    @keyframes ballPathMobile {
+        0% {
+            transform: translate(0, 0) scale(1);
+            opacity: 1;
+        }
+
+        40% {
+            transform: translate(-20vw, -80px) scale(0.8);
+        }
+
+        70% {
+            transform: translate(-50vw, 30px) scale(1.1);
+        }
+
+        100% {
+            transform: translate(-85vw, 15px) scale(1.3);
+            opacity: 0;
+        }
+    }
+
+    /* Live Score Mobile Overrides */
+    .live-score-mini-container {
+        bottom: 20px !important;
+        width: 90%;
+        min-width: unset;
+        font-size: 0.9rem;
+    }
+
+    .live-score-full-container {
+        bottom: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        width: 100% !important;
+        max-width: none !important;
+        border-radius: 20px 20px 0 0 !important;
+    }
+}

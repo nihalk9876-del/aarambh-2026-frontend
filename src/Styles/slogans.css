@@ -1,0 +1,108 @@
+@keyframes fireBall {
+    0% {
+        transform: scale(0) translateX(-100px);
+        opacity: 0;
+    }
+
+    50% {
+        transform: scale(1.2);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(1) translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes fireGlow {
+    0% {
+        box-shadow: 0 0 10px #ff4500, 0 0 20px #ff8c00;
+    }
+
+    50% {
+        box-shadow: 0 0 30px #ff4500, 0 0 60px #ff8c00;
+    }
+
+    100% {
+        box-shadow: 0 0 10px #ff4500, 0 0 20px #ff8c00;
+    }
+}
+
+@keyframes slideInUp {
+    from {
+        transform: translateY(50px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.slogan-container {
+    margin-top: 15px;
+    background: linear-gradient(90deg, rgba(255, 69, 0, 0.2), rgba(0, 0, 0, 0));
+    border-left: 4px solid #ff4500;
+    padding: 10px 15px;
+    border-radius: 0 10px 10px 0;
+    animation: slideInUp 0.5s ease-out;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    position: relative;
+    overflow: hidden;
+}
+
+.slogan-ball {
+    width: 40px;
+    height: 40px;
+    background: radial-gradient(circle at 30% 30%, #ffd700, #ff8c00, #ff4500);
+    border-radius: 50%;
+    animation: fireBall 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards, fireGlow 1.5s infinite;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 2;
+}
+
+.slogan-ball::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: -20px;
+    width: 40px;
+    height: 20px;
+    background: linear-gradient(90deg, rgba(255, 69, 0, 0.8), transparent);
+    transform: translateY(-50%) skewX(20deg);
+    filter: blur(5px);
+    z-index: -1;
+    animation: fire-trail 1s infinite alternate;
+}
+
+.slogan-text {
+    color: #fff;
+    font-weight: bold;
+    font-style: italic;
+    font-size: 1.1rem;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    line-height: 1.2;
+}
+
+.slogan-badge {
+    position: absolute;
+    top: -5px;
+    right: 10px;
+    background: #ff4500;
+    color: white;
+    font-size: 0.7rem;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-weight: 900;
+    transform: rotate(5deg);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5);
+}
+
+.text-gold {
+    color: #ffd700;
+}
